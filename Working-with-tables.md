@@ -55,6 +55,7 @@ The column specification can contain the following fields:
 
 * **name:** Not needed w/ Object-style column definitions; this is the name of the field.
 * **dataType:** specifies the SQL datatype of the field
+* **primaryKey:** *true* if this field should be part of the primary key
 
 **TODO:** What other fields are valid here?
 
