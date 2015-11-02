@@ -4,8 +4,9 @@ Before doing anything else you'll probably want to define your tables.
 
 Syntax:
 
-    var myTable = sql.define(tableConf);
-
+``` js
+var myTable = sql.define(tableConf);
+```
 
 ##Table Config
 
@@ -26,28 +27,32 @@ There are two valid formats for your Column Definitions:
 
 In this configuration the key is the column name, the value is the *column spec*.
 
-    Table.define({
-        name: "AwesomeTable",
-        columns: {
-            id: {dataType: "serial primary key"},
-            numCol: {dataType: "decimal"},
-            notes: {dataType: "text"}
-        }
-    })
+``` js
+Table.define({
+    name: "AwesomeTable",
+    columns: {
+        id: {dataType: "serial primary key"},
+        numCol: {dataType: "decimal"},
+        notes: {dataType: "text"}
+    }
+});
+```
 
 ####Array-style Column Definitions
 
 In this configuration an array of column definitions are used.  The column definition can be
 a *column spec* object or a string; if a string then no type will be registered.
 
-    Table.define({
-        name: "AwesomeTable",
-        columns: {
-            {name: "id", dataType: "serial primary key"},
-            "numCol",
-            {name: "notes", dataType: "text"}
-        }
-    })
+``` js
+Table.define({
+    name: "AwesomeTable",
+    columns: {
+        {name: "id", dataType: "serial primary key"},
+        "numCol",
+        {name: "notes", dataType: "text"}
+    }
+});
+```
 
 ####Column Specification objects
 
@@ -65,15 +70,17 @@ The column specification can contain the following fields:
 You can generate the SQL for creating a table from any complete table definition; the primary
 requirement is that your defintion contain field types.
 
-    var createSqlStr = Table.create().toQuery().text;
+``` js
+var createSqlStr = Table.create().toQuery().text;
+```
 
 ## Dropping tables
 
 You can generate the SQL for dropping a table from any table definition.
 
-    var createSqlStr = Table.drop().toQuery().text;
-
-
+``` js
+var createSqlStr = Table.drop().toQuery().text;
+```
 
 ##Please help complete these docs!
 
