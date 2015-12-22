@@ -46,11 +46,11 @@ a *column spec* object or a string; if a string then no type will be registered.
 ``` js
 Table.define({
     name: "AwesomeTable",
-    columns: {
+    columns: [
         {name: "id", dataType: "serial primary key"},
         "numCol",
         {name: "notes", dataType: "text"}
-    }
+    ]
 });
 ```
 
